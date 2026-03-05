@@ -78,6 +78,7 @@
         width: 100%;
         max-width: 800px;
         padding: 2rem;
+        padding-bottom: 15vh;
         display: flex;
         flex-direction: column;
       }
@@ -263,5 +264,37 @@
       </svg>
       <span class="floating-whatsapp-text">לקבוצת הוואטסאפ</span>
     </a>
+
+    <script src="https://cdn.jsdelivr.net/npm/motion@latest/dist/motion.js"></script>
+    <script>
+      const { animate, scroll } = Motion;
+
+      // 1. Animate header logos dropping in
+      animate(
+        ".logo", 
+        { opacity: [0, 1], y: [-20, 0] }, 
+        { duration: 0.8, easing: "ease-out" }
+      );
+
+      // 2. Animate the main letter container appearing
+      animate(
+        ".letter-container", 
+        { opacity: [0, 1], y: [40, 0] }, 
+        { duration: 0.8, delay: 0.2, easing: "ease-out" }
+      );
+
+      // 3. Scroll effect on text - animate paragraphs using scroll-driven animations
+      const paragraphs = document.querySelectorAll(".letter-container p");
+      
+      paragraphs.forEach((p) => {
+        scroll(
+          animate(p, { opacity: [0.3, 1], y: [20, 0] }),
+          {
+            target: p,
+            offset: ["start 98%", "start 85%"]
+          }
+        );
+      });
+    </script>
   </body>
 </html>
